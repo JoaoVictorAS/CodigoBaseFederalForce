@@ -1,0 +1,20 @@
+{
+    "fileName": "LibraryFF.json",
+    "name": "LibraryFF",
+    "version": "1.0.0",
+    "wpilibYear": "2027_alpha7",
+    "uuid": "8f3c2b1a-7d4e-4a9b-9c8d-1e2f3a4b5c6d",
+    "mavenUrls": [
+        "https://lscaio.github.io/Library-Federal-Force/maven-repo/"
+    ],
+    "jsonUrl": "https://raw.githubusercontent.com/LScaio/Library-Federal-Force/main/LibraryFF.json",
+    "javaDependencies": [
+        {
+            "groupId": "com.github.LScaio",
+            "artifactId": "LibraryFF",
+            "version": "1.0.0"
+        }
+    ],
+    "jniDependencies": [],
+    "cppDependencies": []
+}
