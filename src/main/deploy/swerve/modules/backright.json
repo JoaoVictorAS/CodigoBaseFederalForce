@@ -6,7 +6,7 @@
     "canbus": ""
   },
   "angle": {
-    "type": "talonfx_krakenx44",
+    "type": "talonfx_krakenx60",
     "id": 11,
     "canbus": ""
   },
