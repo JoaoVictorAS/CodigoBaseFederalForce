@@ -185,3 +185,6 @@ compile_commands.json
 
 # Eclipse generated file for annotation processors
 .factorypath
+
+# Copia do projeto antes da mudanca de estrutura
+backup/
