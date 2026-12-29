@@ -1,106 +1,77 @@
 package first.robot.subsystems.drive;
 
-import java.io.File;
-import java.util.function.DoubleSupplier;
-
 import org.littletonrobotics.junction.Logger;
-
 import org.wpilib.command2.Command;
-import org.wpilib.command2.Commands;
 import org.wpilib.command2.SubsystemBase;
-import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.math.linalg.Matrix;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
-import org.wpilib.system.Filesystem;
-
-import com.pathplanner.lib.config.RobotConfig;
-
-import swervelib.commands2.SwerveParser;
-import yams.commands2.config.SwerveDriveConfig;
-import yams.commands2.swerve.SwerveDrive;
-import yams.commands2.swerve.SwerveInputStream;
-import yams.core.telemetry.enums.TelemetryVerbosity;
 
 public class Drive extends SubsystemBase {
 
-  private final SwerveDrive drive;
+  private final DriveIO io;
+  private final DriveIOInputsAutoLogged inputs = new DriveIOInputsAutoLogged();
 
-  RobotConfig config;
-
-  public Drive() {
-    var cfg = new SwerveDriveConfig().withStartingPose(new Pose2d(3, 3, Rotation2d.ZERO))
-    .withSubsystem(this)
-    .withTranslationController(new PIDController(4, 0, 0))
-    .withRotationController(new PIDController(3, 0, 0))
-    .withTelemetry("swerve", TelemetryVerbosity.HIGH);
-
-    try {
-      drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve"), cfg);
-    } catch (Exception e) {
-      throw new RuntimeException("Falha ao carregar configuracao do swerve", e);
-    }
-
+  public Drive(DriveIO io) {
+    this.io = io;
   }
 
-  public SwerveInputStream getAngularVelocityStream(DoubleSupplier x, DoubleSupplier y,DoubleSupplier rot)
-  {
-    return SwerveInputStream.of(drive, x, y, rot);
+  @Override
+  public void periodic() {
+    io.updateInputs(inputs);
+    Logger.processInputs("Drive", inputs);
   }
 
-  public Command driveFieldRelative(SwerveInputStream stream)
-  {
-    return run(() -> drive.setFieldRelativeChassisSpeeds(stream.get())).withName("Drive Field Relative");
+  public void driveFieldRelative(ChassisVelocities velocity) {
+    Logger.recordOutput("Drive/FieldVelocitySetpoint", velocity);
+    io.setFieldVelocity(velocity);
   }
 
-  public Command zeroOdometryHeading()
-  {
-    return Commands.runOnce(drive::zeroOdometryHeading, this).withName("Zero Odometry Heading");
+  public void stop() {
+    io.stop();
   }
 
-  public Pose2d getPose(){
-    return drive.getPose();
+  public void zeroHeading() {
+    io.zeroHeading();
   }
 
-  public void resetPose(Pose2d pose){
-    drive.resetOdometry(pose);
+  public ChassisVelocities getRobotRelativeSpeeds() {
+    return inputs.measuredVelocity;
   }
 
-  public Rotation2d getRotation() { 
-    return drive.getRotation(); 
+  public Command stopCommand() {
+    return runOnce(this::stop).withName("Stop");
   }
 
-  public Pose2d getSimPose() { 
-    return drive.getSimPose(); 
+  public Command zeroOdometryHeading() {
+    return runOnce(this::zeroHeading).withName("ZeroHeading");
+  }
+
+  public Pose2d getPose() {
+    return inputs.pose;
+  }
+
+  public void runVelocity(ChassisVelocities velocity) {
+    Logger.recordOutput("Drive/RobotVelocitySetpoint", velocity);
+    io.setRobotVelocity(velocity);
   }
 
   public void addVisionMeasurement(Pose2d pose, double timestamp, Matrix<N3, N1> stdDevs) {
-    drive.addVisionMeasurement(pose, timestamp, stdDevs);
+    io.addVisionMeasurement(pose, timestamp, stdDevs);
   }
 
-  public ChassisVelocities getRobotRelativeSpeeds() { 
-    return drive.getRobotRelativeSpeed(); 
+  public Rotation2d getRotation() { 
+    return inputs.pose.getRotation(); 
   }
 
-  public void runVelocity(ChassisVelocities speeds) {
-    drive.setRobotRelativeChassisSpeeds(speeds);
+  public Pose2d getSimPose() { 
+    return io.getSimPose(); 
   }
 
-  @Override
-  public void periodic()
-  {
-    drive.updateTelemetry();
-
-    Logger.recordOutput("Drive/Pose", getPose());
-
-  }
-
-  @Override
-  public void simulationPeriodic()
-  {
-    drive.simIterate();
+  public void resetPose(Pose2d pose) {
+    io.resetPose(pose);
   }
 }

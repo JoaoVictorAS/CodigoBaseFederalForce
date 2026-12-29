@@ -1,9 +1,8 @@
-package frc.robot.subsystems.drive;
+package first.robot.subsystems.drive;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Volts;
 
-import frc.robot.config.RobotConfig;
 import java.io.File;
 import java.util.Arrays;
 import java.util.function.ToDoubleFunction;
@@ -12,7 +11,12 @@ import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.math.linalg.Matrix;
+import org.wpilib.math.numbers.N1;
+import org.wpilib.math.numbers.N3;
 import org.wpilib.system.Filesystem;
+
+import first.robot.config.RobotConfig;
 import swervelib.commands2.SwerveParser;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
@@ -86,4 +90,20 @@ public class DriveIOYagsl implements DriveIO {
   private double[] readModules(ToDoubleFunction<SwerveModule> reading) {
     return Arrays.stream(swerve.getModules()).mapToDouble(reading).toArray();
   }
+
+  @Override
+  public void setRobotVelocity(ChassisVelocities velocity) {
+    swerve.setRobotRelativeChassisSpeeds(velocity);
+  }
+
+  @Override
+  public void addVisionMeasurement(Pose2d pose, double timestampSeconds, Matrix<N3, N1> stdDevs) {
+    swerve.addVisionMeasurement(pose, timestampSeconds, stdDevs);
+  }
+
+  @Override
+  public Pose2d getSimPose() {
+    return swerve.getSimPose();
+  }
+
 }

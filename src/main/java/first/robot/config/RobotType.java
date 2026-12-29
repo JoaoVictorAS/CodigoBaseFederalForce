@@ -1,4 +1,4 @@
-package frc.robot.config;
+package first.robot.config;
 
 public enum RobotType {
   COMPETITION

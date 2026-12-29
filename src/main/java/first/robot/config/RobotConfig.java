@@ -1,6 +1,6 @@
-package frc.robot.config;
+package first.robot.config;
 
-import frc.robot.Constants;
+import first.robot.Constants;
 
 public final class RobotConfig {
 
