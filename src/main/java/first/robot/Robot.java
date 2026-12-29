@@ -9,6 +9,8 @@ import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.CommandScheduler;
 
+import com.pathplanner.lib.commands.PathfindingCommand;
+
 public class Robot extends LoggedRobot {
   private Command autonomousCommand;
 
@@ -37,6 +39,8 @@ public class Robot extends LoggedRobot {
     Logger.start();
     
     robotContainer = new RobotContainer();
+
+    CommandScheduler.getInstance().schedule(PathfindingCommand.warmupCommand());
   }
 
   @Override

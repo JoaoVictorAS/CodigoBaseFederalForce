@@ -16,6 +16,9 @@ import org.wpilib.math.linalg.Matrix;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
 import org.wpilib.system.Filesystem;
+
+import com.pathplanner.lib.config.RobotConfig;
+
 import swervelib.commands2.SwerveParser;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
@@ -26,8 +29,9 @@ public class Drive extends SubsystemBase {
 
   private final SwerveDrive drive;
 
-  public Drive()
-  {
+  RobotConfig config;
+
+  public Drive() {
     var cfg = new SwerveDriveConfig().withStartingPose(new Pose2d(3, 3, Rotation2d.ZERO))
     .withSubsystem(this)
     .withTranslationController(new PIDController(4, 0, 0))
@@ -74,6 +78,10 @@ public class Drive extends SubsystemBase {
 
   public ChassisVelocities getRobotRelativeSpeeds() { 
     return drive.getRobotRelativeSpeed(); 
+  }
+
+  public void runVelocity(ChassisVelocities speeds) {
+    drive.setRobotRelativeChassisSpeeds(speeds);
   }
 
   @Override
