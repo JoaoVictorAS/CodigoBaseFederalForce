@@ -10,6 +10,8 @@ public final class DriveConstants {
 
   public static final double JOYSTICK_DEADBAND_PERCENT = 0.05;
 
+  public static final double MODULE_ANGLE_LAG_SECONDS = 0.055;
+
   public static final double TRANSLATION_KP = 4.0;
   public static final double ROTATION_KP = 3.0;
 
