@@ -1,5 +1,4 @@
 {
-  "Display": {"window": {"visible": false}},
   "keyboardJoysticks": [{
     "axisConfig": [{
       "decKey": 546,
@@ -56,5 +55,5 @@
     "buttonCount": 0,
     "povCount": 0
   }],
-  "robotJoysticks": [{"guid": "0300fa676d0400001dc2000014407801"}]
+  "robotJoysticks": [{"guid": "0300fa675e0400008e02000010017801"}]
 }

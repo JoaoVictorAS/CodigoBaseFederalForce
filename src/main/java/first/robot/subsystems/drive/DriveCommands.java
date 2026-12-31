@@ -14,20 +14,11 @@ public final class DriveCommands {
 
   public static Command joystickDrive(
       Drive drive, DoubleSupplier forward, DoubleSupplier left, DoubleSupplier rotation) {
-    return Commands.run(
-            () -> {
-              double direction = isRedAlliance() ? -1.0 : 1.0;
-              double maxSpeed = direction * DriveConstants.MAX_SPEED_METERS_PER_SECOND;
-
-              drive.driveFieldRelative(
-                  new ChassisVelocities(
-                      applyDeadband(forward) * maxSpeed,
-                      applyDeadband(left) * maxSpeed,
-                      applyDeadband(rotation)
-                          * DriveConstants.MAX_ANGULAR_SPEED_RADIANS_PER_SECOND));
-            },
-            drive)
-        .withName("JoystickDrive");
+    return Commands.run( () -> {double direction = isRedAlliance() ? -1.0 : 1.0;
+    double maxSpeed = direction * DriveConstants.MAX_SPEED_METERS_PER_SECOND;
+    drive.driveFieldRelative(new ChassisVelocities(applyDeadband(forward) * maxSpeed,applyDeadband(left) * maxSpeed,
+    applyDeadband(rotation)* DriveConstants.MAX_ANGULAR_SPEED_RADIANS_PER_SECOND));
+  },drive).withName("JoystickDrive");
   }
 
   public static Command liveTuning(Drive drive) {

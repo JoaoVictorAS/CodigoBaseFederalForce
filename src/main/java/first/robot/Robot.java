@@ -37,7 +37,6 @@ public class Robot extends LoggedRobot {
     }
 
     Logger.start();
-    
     robotContainer = new RobotContainer();
 
     CommandScheduler.getInstance().schedule(PathfindingCommand.warmupCommand());
