@@ -2,7 +2,10 @@ package first.robot.subsystems.drive;
 
 public final class DriveConstants {
 
-  private DriveConstants() {}
+    public static final int ID_PIGEON = 22;  //  ATUALIZAR A CADA TEMPORADA
+    public static final String CAN_BUS_PIGEON = "";  //  ATUALIZAR A CADA TEMPORAD
+  
+    private DriveConstants() {}
 
   public static final double MAX_SPEED_METERS_PER_SECOND = 4.0;
 
